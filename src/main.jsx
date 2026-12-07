@@ -116,12 +116,33 @@ function App() {
       <section className="wholesale-cta" id="wholesale-cta"><div><span className="eyebrow">FOR RESELLERS & BOUTIQUES</span><h2>Stock styles your customers will love.</h2><p>Planning a bulk order? Share the product types and quantities you need to request a wholesale quote.</p></div><a className="primary-btn" href={whatsappLink("Hi, I am interested in wholesale orders from Machilipatnam Trends. Please share pricing and minimum quantities.")} target="_blank" rel="noopener noreferrer">Request wholesale pricing ↗</a></section>
     </main>
 
-    <footer><a className="brand footer-brand" href="#"><span className="brand-mark">MT</span><span><strong>Machilipatnam</strong><small>T R E N D S</small></span></a><p>Traditional inspiration. Your personal style.</p><small>© {new Date().getFullYear()} Machilipatnam Trends · Demo storefront</small><div className="footer-links"><a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href={whatsappLink("Hi, I would like to contact Machilipatnam Trends.")} target="_blank" rel="noopener noreferrer">WhatsApp</a></div></footer>
-
-    <a className="whatsapp-float" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat with Machilipatnam Trends on WhatsApp">
-      <span className="whatsapp-icon" aria-hidden="true">◔</span><span className="whatsapp-label">Chat with us</span>
-    </a>
-
+    <footer><a className="brand footer-brand" href="#"><span className="brand-mark">MT</span><span><strong>Machilipatnam</strong><small>T R E N D S</small></span></a><p>Traditional inspiration. Your personal style.</p><small>© {new Date().getFullYear()} Machilipatnam Trends · Demo storefront</small><div className="footer-links"><a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href={whatsappLink("Hi, I would like to contact Machilipatnam Trends.")} target="_blank" rel="noopener noreferrer">WhatsApp</a></div></footer
+<a
+  href={whatsappLink()}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with Machilipatnam Trends on WhatsApp"
+  style={{
+    position: "fixed",
+    right: "20px",
+    bottom: "20px",
+    zIndex: 99999,
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    backgroundColor: "#25D366",
+    color: "#ffffff",
+    padding: "15px 20px",
+    borderRadius: "40px",
+    fontSize: "16px",
+    fontWeight: "bold",
+    textDecoration: "none",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.25)"
+  }}
+>
+  <span>☏</span>
+  <span>WhatsApp</span>
+</a>
     {notice && <div className="toast" role="status">{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
     {cartOpen && <div className="overlay" onClick={()=>setCartOpen(false)}><aside className="cart-drawer" onClick={e=>e.stopPropagation()}><div className="drawer-head"><div><span className="eyebrow">YOUR SELECTION</span><h2>Shopping bag ({totalCount})</h2></div><button className="icon-btn" onClick={()=>setCartOpen(false)} aria-label="Close bag"><X/></button></div>
       {cart.length===0 ? <div className="cart-empty"><ShoppingBag size={34}/><h3>Your bag is waiting</h3><p>Add a few favourite styles to get started.</p><button className="primary-btn" onClick={()=>setCartOpen(false)}>Explore collection</button></div> :
@@ -129,26 +150,7 @@ function App() {
     </aside></div>}
 
     {checkoutOpen && <div className="overlay" onClick={()=>setCheckoutOpen(false)}><section className="checkout-modal" onClick={e=>e.stopPropagation()}><div className="drawer-head"><div><span className="eyebrow">ALMOST THERE</span><h2>Checkout details</h2></div><button className="icon-btn" onClick={()=>setCheckoutOpen(false)} aria-label="Close checkout"><X/></button></div><p className="checkout-warning">Demo only: this form does not place a real order or collect payment. A backend and verified payment gateway must be connected before launch.</p><form onSubmit={e=>{e.preventDefault();setNotice("Demo only — connect an order backend and payment gateway before accepting orders.");setCheckoutOpen(false);}}><label>Full name<input required value={customer.name} onChange={e=>setCustomer({...customer,name:e.target.value})} placeholder="Your name"/></label><label>Phone number<input required inputMode="tel" value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})} placeholder="10-digit mobile number"/></label><label>Email (optional)<input type="email" value={customer.email} onChange={e=>setCustomer({...customer,email:e.target.value})} placeholder="you@example.com"/></label><label>Delivery address<textarea required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="House, street, city, state and PIN code"/></label><div className="checkout-total"><span>Order subtotal</span><strong>{money(total)}</strong></div><button className="primary-btn full" type="submit">Review order (demo)</button></form></section></div>}
-  <a
-  href="https://wa.me/918179124648?text=Hello%20Machilipatnam%20Trends"
-  target="_blank"
-  rel="noopener noreferrer"
-  style={{
-    position: "fixed",
-    right: "18px",
-    bottom: "18px",
-    zIndex: 1000,
-    background: "#25D366",
-    color: "white",
-    padding: "13px 18px",
-    borderRadius: "30px",
-    fontWeight: "bold",
-    textDecoration: "none",
-    boxShadow: "0 4px 14px rgba(0,0,0,0.2)"
-  }}
->
-  💬 WhatsApp
-</a>
+
   </div>;
 }
 createRoot(document.getElementById("root")).render(<App />);
