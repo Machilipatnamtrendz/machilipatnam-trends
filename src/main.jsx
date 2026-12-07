@@ -129,6 +129,26 @@ function App() {
     </aside></div>}
 
     {checkoutOpen && <div className="overlay" onClick={()=>setCheckoutOpen(false)}><section className="checkout-modal" onClick={e=>e.stopPropagation()}><div className="drawer-head"><div><span className="eyebrow">ALMOST THERE</span><h2>Checkout details</h2></div><button className="icon-btn" onClick={()=>setCheckoutOpen(false)} aria-label="Close checkout"><X/></button></div><p className="checkout-warning">Demo only: this form does not place a real order or collect payment. A backend and verified payment gateway must be connected before launch.</p><form onSubmit={e=>{e.preventDefault();setNotice("Demo only — connect an order backend and payment gateway before accepting orders.");setCheckoutOpen(false);}}><label>Full name<input required value={customer.name} onChange={e=>setCustomer({...customer,name:e.target.value})} placeholder="Your name"/></label><label>Phone number<input required inputMode="tel" value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})} placeholder="10-digit mobile number"/></label><label>Email (optional)<input type="email" value={customer.email} onChange={e=>setCustomer({...customer,email:e.target.value})} placeholder="you@example.com"/></label><label>Delivery address<textarea required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="House, street, city, state and PIN code"/></label><div className="checkout-total"><span>Order subtotal</span><strong>{money(total)}</strong></div><button className="primary-btn full" type="submit">Review order (demo)</button></form></section></div>}
+  <a
+  href="https://wa.me/918179124648?text=Hello%20Machilipatnam%20Trends"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    position: "fixed",
+    right: "18px",
+    bottom: "18px",
+    zIndex: 1000,
+    background: "#25D366",
+    color: "white",
+    padding: "13px 18px",
+    borderRadius: "30px",
+    fontWeight: "bold",
+    textDecoration: "none",
+    boxShadow: "0 4px 14px rgba(0,0,0,0.2)"
+  }}
+>
+  💬 WhatsApp
+</a>
   </div>;
 }
 createRoot(document.getElementById("root")).render(<App />);
