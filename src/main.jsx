@@ -116,33 +116,51 @@ function App() {
       <section className="wholesale-cta" id="wholesale-cta"><div><span className="eyebrow">FOR RESELLERS & BOUTIQUES</span><h2>Stock styles your customers will love.</h2><p>Planning a bulk order? Share the product types and quantities you need to request a wholesale quote.</p></div><a className="primary-btn" href={whatsappLink("Hi, I am interested in wholesale orders from Machilipatnam Trends. Please share pricing and minimum quantities.")} target="_blank" rel="noopener noreferrer">Request wholesale pricing ↗</a></section>
     </main>
 
-    <footer><a className="brand footer-brand" href="#"><span className="brand-mark">MT</span><span><strong>Machilipatnam</strong><small>T R E N D S</small></span></a><p>Traditional inspiration. Your personal style.</p><small>© {new Date().getFullYear()} Machilipatnam Trends · Demo storefront</small><div className="footer-links"><a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href={whatsappLink("Hi, I would like to contact Machilipatnam Trends.")} target="_blank" rel="noopener noreferrer">WhatsApp</a></div></footer
-<a
-  href={whatsappLink()}
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Chat with Machilipatnam Trends on WhatsApp"
-  style={{
-    position: "fixed",
-    right: "20px",
-    bottom: "20px",
-    zIndex: 99999,
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    backgroundColor: "#25D366",
-    color: "#ffffff",
-    padding: "15px 20px",
-    borderRadius: "40px",
-    fontSize: "16px",
-    fontWeight: "bold",
-    textDecoration: "none",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.25)"
-  }}
->
-  <span>☏</span>
-  <span>WhatsApp</span>
-</a>
+    
+    <footer>
+      <a className="brand footer-brand" href="#">
+        <span className="brand-mark">MT</span>
+        <span>
+          <strong>Machilipatnam</strong>
+          <small>T R E N D S</small>
+        </span>
+      </a>
+      <p>Traditional inspiration. Your personal style.</p>
+      <small>© {new Date().getFullYear()} Machilipatnam Trends · Demo storefront</small>
+      <div className="footer-links">
+        <a href="#shop">Shop</a>
+        <a href="#wholesale">Wholesale</a>
+        <a href={whatsappLink("Hi, I would like to contact Machilipatnam Trends.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </footer>
+
+      <a
+      href={whatsappLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Machilipatnam Trends on WhatsApp"
+      style={{
+        position: "fixed",
+        right: "20px",
+        bottom: "20px",
+        zIndex: 99999,
+        display: "flex",
+        alignItems: "center",
+        gap: "8px",
+        backgroundColor: "#25D366",
+        color: "#ffffff",
+        padding: "15px 20px",
+        borderRadius: "40px",
+        fontSize: "16px",
+        fontWeight: "bold",
+        textDecoration: "none",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.25)"
+      }}
+    >
+      <span>☏</span>
+      <span>WhatsApp</span>
+    </a>
+
     {notice && <div className="toast" role="status">{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
     {cartOpen && <div className="overlay" onClick={()=>setCartOpen(false)}><aside className="cart-drawer" onClick={e=>e.stopPropagation()}><div className="drawer-head"><div><span className="eyebrow">YOUR SELECTION</span><h2>Shopping bag ({totalCount})</h2></div><button className="icon-btn" onClick={()=>setCartOpen(false)} aria-label="Close bag"><X/></button></div>
       {cart.length===0 ? <div className="cart-empty"><ShoppingBag size={34}/><h3>Your bag is waiting</h3><p>Add a few favourite styles to get started.</p><button className="primary-btn" onClick={()=>setCartOpen(false)}>Explore collection</button></div> :
