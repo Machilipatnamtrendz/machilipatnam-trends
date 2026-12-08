@@ -41,7 +41,7 @@ export default async (req) => {
     const userData = await verifyResponse.json();
     const user = userData.users?.[0];
 
-    if (!user || user.localId !== adminUid) {
+    if (!user || user.localId !== adminUid || user.disabled === true) {
       return new Response("Admin access required", { status: 403 });
     }
 
