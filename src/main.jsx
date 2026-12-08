@@ -49,7 +49,16 @@ function App() {
     setTimeout(() => setNotice(""), 2400);
   };
   const changeQty = (id, delta) => setCart(old => old.map(x => x.id === id ? { ...x, qty: x.qty + delta } : x).filter(x => x.qty > 0));
-
+  if (showAdminLogin && !adminUser) {
+  return (
+    <AdminLogin
+      onLogin={(user) => {
+        setAdminUser(user);
+        setShowAdminLogin(false);
+      }}
+    />
+  );
+}
   return <div className="app">
     <div className="announcement">Inspired by Machilipatnam • Traditional style, everyday prices • Shipping across India</div>
     <header className="header">
