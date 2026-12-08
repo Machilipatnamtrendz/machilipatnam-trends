@@ -60,6 +60,25 @@ function App() {
   );
 }
   return <div className="app">
+    {!adminUser && (
+  <button
+    onClick={() => setShowAdminLogin(true)}
+    style={{
+      position: "fixed",
+      top: "12px",
+      right: "12px",
+      zIndex: 9999,
+      padding: "8px 14px",
+      background: "#722f37",
+      color: "#fff",
+      border: "none",
+      borderRadius: "6px",
+      cursor: "pointer"
+    }}
+  >
+    Admin Login
+  </button>
+)}
     <div className="announcement">Inspired by Machilipatnam • Traditional style, everyday prices • Shipping across India</div>
     <header className="header">
       <button className="icon-btn mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}><Menu /></button>
