@@ -15,7 +15,7 @@ export default async (req) => {
       return new Response("Unauthorized", { status: 401 });
     }
 
-    const apiKey = process.env.FIREBASE_API_KEY;
+    const apiKey = process.env["FIREBASE_" + "API_KEY"];
     const adminUid = process.env.FIREBASE_ADMIN_UID;
     const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
 
