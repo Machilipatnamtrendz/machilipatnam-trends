@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import AdminLogin from "./AdminLogin";
 import AdminDashboard from "./AdminDashboard";
-import { collection, onSnapshot, query, where } from "firebase/firestore";
+import { collection, onSnapshot, query as firestoreQuery, where } from "firebase/firestore";
 import { db } from "./firebase";
 import { Search, ShoppingBag, Menu, Heart, ChevronDown, Sparkles, Truck, ShieldCheck, PackageCheck, X, Plus, Minus } from "lucide-react";
 import "./styles.css";
@@ -35,12 +35,33 @@ function App() {
   const [notice, setNotice] = useState("");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "", email: "" });
+  const [firebaseProducts, setFirebaseProducts] = useState([]);
+  useEffect(() => {
+  const productsQuery = firestoreQuery(
+    collection(db, "products"),
+    where("status", "==", "active")
+  );
 
-  const filtered = useMemo(() => products.filter(p =>
-    (category === "All" || p.category === category) &&
-    (p.name.toLowerCase().includes(query.toLowerCase()) || p.category.toLowerCase().includes(query.toLowerCase()))
-  ), [category, query]);
+  const unsubscribe = onSnapshot(productsQuery, (snapshot) => {
+    const items = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+      wholesale: doc.data().wholesale ?? doc.data().price
+    }));
 
+    setFirebaseProducts(items);
+  });
+
+  return () => unsubscribe();
+}, []);
+  
+const allProducts = [...products, ...firebaseProducts];
+
+const filtered = useMemo(() => allProducts.filter(p =>
+  (category === "All" || p.category === category) &&
+  (p.name.toLowerCase().includes(query.toLowerCase()) ||
+   p.category.toLowerCase().includes(query.toLowerCase()))
+), [category, query, firebaseProducts]);
   const totalCount = cart.reduce((n, item) => n + item.qty, 0);
   const total = cart.reduce((n, item) => n + item.qty * (mode === "Wholesale" ? item.wholesale : item.price), 0);
   const add = product => {
@@ -142,7 +163,23 @@ function App() {
           {filtered.map((p,i)=><article className="product-card" key={p.id}>
             <div className={`product-image tone-${p.tone}`}>
               {p.tag && <span className="product-tag">{p.tag}</span>}<button className="heart-btn" aria-label={`Save ${p.name}`} onClick={()=>setNotice("Wishlist will be available when customer accounts are added.")}><Heart size={17}/></button>
-              <div className="product-art"><span className="ornament">{p.symbol}</span><span className="ornament-small">{p.symbol}　{p.symbol}</span></div>
+              {p.imageUrl ? (
+  <img
+    src={p.imageUrl}
+    alt={p.name}
+    style={{
+      width: "100%",
+      height: "100%",
+      objectFit: "contain",
+      background: "#fff"
+    }}
+  />
+) : (
+  <div className="product-art">
+    <span className="ornament">{p.symbol}</span>
+    <span className="ornament-small">{p.symbol}　{p.symbol}</span>
+  </div>
+)}
               <span className="image-label">MACHILIPATNAM TRENDS</span>
             </div>
             <div className="product-info"><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-bottom"><div><strong>{money(mode==="Wholesale"?p.wholesale:p.price)}</strong>{mode==="Wholesale"&&<small>per unit · indicative</small>}</div><button className="add-btn" onClick={()=>add(p)} aria-label={`Add ${p.name} to bag`}><Plus size={17}/></button></div></div>
