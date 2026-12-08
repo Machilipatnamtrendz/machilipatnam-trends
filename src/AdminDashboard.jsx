@@ -252,7 +252,42 @@ useEffect(() => {
       <p>Price: ₹{product.price}</p>
       <p>Stock: {product.stock}</p>
       <p>Status: {product.status}</p>
+      <button
+  onClick={async () => {
+    const name = window.prompt("Product name:", product.name);
+    if (name === null || !name.trim()) return;
 
+    const category = window.prompt("Category:", product.category);
+    if (category === null || !category.trim()) return;
+
+    const description = window.prompt(
+      "Description:",
+      product.description || ""
+    );
+    if (description === null) return;
+
+    const price = window.prompt("Selling price:", String(product.price));
+    if (price === null) return;
+
+    const amount = Number(price);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setMessage("Please enter a valid price.");
+      return;
+    }
+
+    await updateDoc(doc(db, "products", product.id), {
+      name: name.trim(),
+      category: category.trim(),
+      description: description.trim(),
+      price: amount
+    });
+
+    setMessage("Product details updated successfully.");
+  }}
+>
+  Edit Details
+</button>
       {product.status === "active" ? (
         <button
           onClick={async () => {
