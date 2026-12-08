@@ -21,6 +21,8 @@ const whatsappLink = (message = "Hi, I'm interested in your products. Please sha
   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 function App() {
+  const [adminUser, setAdminUser] = useState(null);
+  const [showAdminLogin, setShowAdminLogin] = useState(false);
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState("Retail");
