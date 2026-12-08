@@ -7,7 +7,7 @@ import {
 } from "firebase/firestore";
 import { auth, db } from "./firebase";
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ onLogout }) {
   const [name, setName] = useState("");
   const [category, setCategory] = useState("Jewellery");
   const [description, setDescription] = useState("");
@@ -114,9 +114,14 @@ export default function AdminDashboard() {
       <h2>Machilipatnam Trends</h2>
       <h3>Admin Product Dashboard</h3>
 
-      <button onClick={() => signOut(auth)}>
-        Logout
-      </button>
+      <button
+  onClick={async () => {
+    await signOut(auth);
+    onLogout();
+  }}
+>
+  Logout
+</button>
 
       <hr />
 
