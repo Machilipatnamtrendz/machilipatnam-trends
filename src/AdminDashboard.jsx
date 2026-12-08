@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { signOut } from "firebase/auth";
 import {
   addDoc,
   collection,
-  serverTimestamp
+  serverTimestamp,
+  onSnapshot,
+  updateDoc,
+  deleteDoc,
+  doc
 } from "firebase/firestore";
 import { auth, db } from "./firebase";
 
@@ -16,7 +20,27 @@ export default function AdminDashboard({ onLogout }) {
   const [photo, setPhoto] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [products, setProducts] = useState([]);
 
+useEffect(() => {
+  const unsubscribe = onSnapshot(
+    collection(db, "products"),
+    (snapshot) => {
+      setProducts(
+        snapshot.docs.map((item) => ({
+          id: item.id,
+          ...item.data()
+        }))
+      );
+    },
+    (error) => {
+      console.error(error);
+      setMessage("Unable to load products.");
+    }
+  );
+
+  return () => unsubscribe();
+}, []);
   const addProduct = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -205,7 +229,72 @@ export default function AdminDashboard({ onLogout }) {
           {loading ? "Uploading..." : "Upload and Add Product"}
         </button>
       </form>
+      <hr />
 
+<h3>Manage Products</h3>
+
+{products.length === 0 ? (
+  <p>No products added yet.</p>
+) : (
+  products.map((product) => (
+    <div
+      key={product.id}
+      style={{
+        border: "1px solid #ddd",
+        padding: "14px",
+        marginBottom: "12px",
+        borderRadius: "8px"
+      }}
+    >
+      <h4>{product.name}</h4>
+
+      <p>Category: {product.category}</p>
+      <p>Price: ₹{product.price}</p>
+      <p>Stock: {product.stock}</p>
+      <p>Status: {product.status}</p>
+
+      {product.status === "active" ? (
+        <button
+          onClick={async () => {
+            await updateDoc(doc(db, "products", product.id), {
+              stock: 0,
+              status: "sold_out"
+            });
+            setMessage("Product marked as sold out.");
+          }}
+        >
+          Mark Sold Out
+        </button>
+      ) : (
+        <button
+          onClick={async () => {
+            await updateDoc(doc(db, "products", product.id), {
+              stock: 1,
+              status: "active"
+            });
+            setMessage("Product is active again. Stock set to 1.");
+          }}
+        >
+          Reactivate
+        </button>
+      )}
+
+      {" "}
+
+      <button
+        onClick={async () => {
+          if (window.confirm("Are you sure you want to delete this product?")) {
+            await deleteDoc(doc(db, "products", product.id));
+            setMessage("Product deleted.");
+          }
+        }}
+        style={{ color: "red" }}
+      >
+        Delete
+      </button>
+    </div>
+  ))
+)}
       {message && <p>{message}</p>}
     </div>
   );
