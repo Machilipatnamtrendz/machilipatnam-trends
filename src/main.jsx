@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import AdminLogin from "./AdminLogin";
+import AdminDashboard from "./AdminDashboard";
 import { Search, ShoppingBag, Menu, Heart, ChevronDown, Sparkles, Truck, ShieldCheck, PackageCheck, X, Plus, Minus } from "lucide-react";
 import "./styles.css";
 
@@ -56,6 +57,13 @@ function App() {
         setAdminUser(user);
         setShowAdminLogin(false);
       }}
+    />
+  );
+}
+  if (adminUser) {
+  return (
+    <AdminDashboard
+      onLogout={() => setAdminUser(null)}
     />
   );
 }
