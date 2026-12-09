@@ -312,6 +312,54 @@ useEffect(() => {
       <hr />
 
 <h3>Manage Products</h3>
+    
+<div style={{ marginBottom: "25px" }}>
+  {orders.length === 0 ? (
+    <p>No customer orders received yet.</p>
+  ) : (
+    orders.map((order) => (
+      <div
+        key={order.id}
+        style={{
+          border: "1px solid #ddd",
+          padding: "15px",
+          marginBottom: "15px",
+          borderRadius: "10px",
+          background: "#fff"
+        }}
+      >
+        <h4>Order #{order.id.slice(0, 8)}</h4>
+
+        <p><strong>Customer:</strong> {order.name}</p>
+        <p><strong>Phone:</strong> {order.phone}</p>
+        <p><strong>Email:</strong> {order.email || "Not provided"}</p>
+        <p><strong>Address:</strong> {order.address}</p>
+        <p><strong>Order type:</strong> {order.orderType}</p>
+
+        <h4>Ordered Products</h4>
+
+        {order.items?.map((item, index) => (
+          <p key={index}>
+            {item.name} — Qty: {item.quantity} — ₹{item.price}
+          </p>
+        ))}
+
+        <h4>Subtotal: ₹{order.subtotal}</h4>
+
+        <p>
+          <strong>Status:</strong>{" "}
+          {order.status?.toUpperCase()}
+        </p>
+
+        <small>
+          {order.createdAt?.toDate
+            ? order.createdAt.toDate().toLocaleString("en-IN")
+            : "Date pending"}
+        </small>
+      </div>
+    ))
+  )}
+</div>
 
 {products.length === 0 ? (
   <p>No products added yet.</p>
