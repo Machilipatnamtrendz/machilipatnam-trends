@@ -88,6 +88,39 @@ const confirmOrder = async (order) => {
       if (!orderSnapshot.exists() || orderSnapshot.data().status !== "pending") {
         throw new Error("This order has already been processed.");
       }
+      
+const rejectOrder = async (order) => {
+  if (order.status !== "pending") {
+    setMessage("This order has already been processed.");
+    return;
+  }
+
+  if (!window.confirm(`Reject order from ${order.name}?`)) {
+    return;
+  }
+
+  try {
+    await runTransaction(db, async (transaction) => {
+      const orderRef = doc(db, "orders", order.id);
+      const orderSnapshot = await transaction.get(orderRef);
+
+      if (!orderSnapshot.exists() || orderSnapshot.data().status !== "pending") {
+        throw new Error("This order has already been processed.");
+      }
+
+      transaction.update(orderRef, {
+        status: "rejected",
+        rejectedAt: serverTimestamp()
+      });
+    });
+
+    setMessage("Order rejected. Product stock remains unchanged.");
+  } catch (error) {
+    console.error(error);
+    setMessage(error.message || "Unable to reject order.");
+  }
+};
+
 
       const productUpdates = [];
 
