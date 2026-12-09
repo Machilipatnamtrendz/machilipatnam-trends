@@ -74,6 +74,59 @@ const filtered = useMemo(() => allProducts.filter(p =>
     setTimeout(() => setNotice(""), 2400);
   };
   const changeQty = (id, delta) => setCart(old => old.map(x => x.id === id ? { ...x, qty: x.qty + delta } : x).filter(x => x.qty > 0));
+  
+const submitOrder = async (e) => {
+  e.preventDefault();
+
+  if (orderLoading) return;
+
+  if (cart.length === 0) {
+    setNotice("Your shopping bag is empty.");
+    return;
+  }
+
+  const phone = customer.phone.replace(/\D/g, "");
+
+  if (phone.length !== 10) {
+    setNotice("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  setOrderLoading(true);
+
+  try {
+    const orderItems = cart.map((item) => ({
+      productId: String(item.id),
+      name: item.name,
+      category: item.category,
+      price: Number(mode === "Wholesale" ? item.wholesale : item.price),
+      quantity: Number(item.qty)
+    }));
+
+    await addDoc(collection(db, "orders"), {
+      name: customer.name.trim(),
+      phone,
+      email: customer.email.trim(),
+      address: customer.address.trim(),
+      items: orderItems,
+      subtotal: Number(total),
+      orderType: mode,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    setCart([]);
+    setCheckoutOpen(false);
+    setNotice("Your order request has been submitted! We will contact you to confirm it.");
+    setCustomer({ name: "", phone: "", address: "", email: "" });
+  } catch (error) {
+    console.error("Order submission failed:", error);
+    setNotice("We couldn't submit your order. Please try again.");
+  } finally {
+    setOrderLoading(false);
+  }
+};
+
   if (showAdminLogin && !adminUser) {
   return (
     <AdminLogin
