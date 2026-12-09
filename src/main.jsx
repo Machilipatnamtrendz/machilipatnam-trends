@@ -205,6 +205,33 @@ const filtered = useMemo(() => allProducts.filter(p =>
         </div>
         {filtered.length===0 && <div className="empty-state">No styles found. Try another search or category.</div>}
       </section>
+        <section className="about-section" id="about">
+  <div className="about-content">
+    <span className="eyebrow">OUR STORY · OUR HERITAGE</span>
+
+    <h2>Celebrating the beauty of tradition.</h2>
+
+    <p>
+      Machilipatnam Trends brings you beautiful imitation jewellery
+      inspired by the rich artistic heritage of Machilipatnam and
+      Chilakalapudi.
+    </p>
+
+    <p>
+      From elegant necklaces and traditional bangles to statement
+      earrings, bridal jewellery and fashion accessories, we bring
+      together styles that make every occasion special.
+    </p>
+
+    <p>
+      Whether you are shopping for yourself or buying for your
+      boutique, we welcome both retail and wholesale enquiries
+      across India.
+    </p>
+
+    <strong>Machilipatnam Trends — Tradition, beauty and timeless style.</strong>
+  </div>
+</section>
 
       <section className="story-section">
         <div className="story-symbol">✺</div><div><span className="eyebrow">A LITTLE LOCAL LOVE</span><h2>From Machilipatnam,<br/><em>for your everyday celebrations.</em></h2><p>Our vision is to bring beautiful imitation jewellery, accessories and ethnic fashion inspired by the region to customers in Hyderabad and across India.</p></div><a className="outline-btn" href={whatsappLink("Hi, I am interested in a product from Machilipatnam Trends. Please share the details.")} target="_blank" rel="noopener noreferrer">Ask about a product on WhatsApp ↗</a>
