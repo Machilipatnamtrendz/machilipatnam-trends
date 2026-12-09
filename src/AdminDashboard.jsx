@@ -247,6 +247,21 @@ useEffect(() => {
       }}
     >
       <h4>{product.name}</h4>
+      {product.imageUrl && (
+  <img
+    src={product.imageUrl}
+    alt={product.name}
+    style={{
+      width: "120px",
+      height: "120px",
+      objectFit: "contain",
+      border: "1px solid #ddd",
+      borderRadius: "8px",
+      background: "#fff",
+      marginBottom: "10px"
+    }}
+  />
+)}
       <input
   type="file"
   accept="image/*"
