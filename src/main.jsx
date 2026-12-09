@@ -37,22 +37,24 @@ function App() {
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "", email: "" });
   const [firebaseProducts, setFirebaseProducts] = useState([]);
   useEffect(() => {
-  const productsQuery = firestoreQuery(
-    collection(db, "products"),
-    where("status", "==", "active")
-  );
+  const productsQuery = query(
+  collection(db, "products"),
+  where("status", "==", "active")
+);
 
-  const unsubscribe = onSnapshot(productsQuery, (snapshot) => {
-    const items = snapshot.docs.map((doc) => ({
+const unsubscribe = onSnapshot(productsQuery, (snapshot) => {
+  const items = snapshot.docs
+    .map((doc) => ({
       id: doc.id,
       ...doc.data(),
       wholesale: doc.data().wholesale ?? doc.data().price
-    }));
+    }))
+    .filter((product) => product.visibility !== "hidden");
 
-    setFirebaseProducts(items);
-  });
+  setFirebaseProducts(items);
+});
 
-  return () => unsubscribe();
+return () => unsubscribe();
 }, []);
   
 const allProducts = [...products, ...firebaseProducts];
