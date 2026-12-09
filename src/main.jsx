@@ -32,6 +32,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [orderLoading, setOrderLoading] = useState(false);
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "", email: "" });
   const [firebaseProducts, setFirebaseProducts] = useState([]);
   useEffect(() => {
