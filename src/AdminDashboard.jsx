@@ -390,6 +390,24 @@ useEffect(() => {
           Reactivate
         </button>
       )}
+            <button
+        onClick={async () => {
+          const newStatus =
+            product.visibility === "hidden" ? "active" : "hidden";
+
+          await updateDoc(doc(db, "products", product.id), {
+            visibility: newStatus
+          });
+
+          setMessage(
+            newStatus === "hidden"
+              ? "Product hidden from customers."
+              : "Product visible to customers again."
+          );
+        }}
+      >
+        {product.visibility === "hidden" ? "Show Product" : "Hide Product"}
+      </button>
 
       {" "}
 
