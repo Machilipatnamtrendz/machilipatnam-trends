@@ -242,22 +242,27 @@ const filtered = useMemo(() => allProducts.filter(p =>
     </main>
 
     
-    <footer>
-      <a className="brand footer-brand" href="#">
-        <span className="brand-mark">MT</span>
-        <span>
-          <strong>Machilipatnam</strong>
-          <small>T R E N D S</small>
-        </span>
-      </a>
-      <p>Traditional inspiration. Your personal style.</p>
-      <small>© {new Date().getFullYear()} Machilipatnam Trends · Demo storefront</small>
-      <div className="footer-links">
-        <a href="#shop">Shop</a>
-        <a href="#wholesale">Wholesale</a>
-        <a href={whatsappLink("Hi, I would like to contact Machilipatnam Trends.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </div>
-    </footer>
+    
+<footer>
+  <a className="brand footer-brand" href="#">
+    <span className="brand-mark">MT</span>
+    <span>
+      <strong>Machilipatnam</strong>
+      <small>T R E N D S</small>
+    </span>
+  </a>
+
+  <p>Traditional inspiration. Your personal style.</p>
+
+  <small>© {new Date().getFullYear()} Machilipatnam Trends. All rights reserved.</small>
+
+  <div className="footer-links">
+    <a href="#shop">Shop</a>
+    <a href="#wholesale">Wholesale</a>
+    <a href="#about">About Us</a>
+    <a href={whatsappLink("Hi, I would like to contact Machilipatnam Trends.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+</footer>
 
       <a
       href={whatsappLink()}
