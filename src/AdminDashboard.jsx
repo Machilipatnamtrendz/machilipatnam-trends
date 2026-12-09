@@ -392,6 +392,11 @@ useEffect(() => {
       )}
             <button
         onClick={async () => {
+          const action = product.visibility === "hidden" ? "show" : "hide";
+
+if (!window.confirm(`Are you sure you want to ${action} ${product.name}?`)) {
+  return;
+}
           const newStatus =
             product.visibility === "hidden" ? "active" : "hidden";
 
@@ -413,7 +418,7 @@ useEffect(() => {
 
       <button
         onClick={async () => {
-          if (window.confirm("Are you sure you want to delete this product?")) {
+          if (window.confirm(`Are you sure you want to permanently delete ${product.name}?`)) {
             await deleteDoc(doc(db, "products", product.id));
             setMessage("Product deleted.");
           }
