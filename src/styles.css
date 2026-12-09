@@ -8,3 +8,32 @@
 .whatsapp-float:hover{transform:translateY(-2px);box-shadow:0 8px 24px #123b2550}
 .whatsapp-icon{width:23px;height:23px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;font-weight:700}
 @media(max-width:700px){.whatsapp-float{right:14px;bottom:16px;padding:11px 14px}.whatsapp-label{font-size:11px}}
+/* About Us Section */
+.about-section {
+  background: #f8f1ed;
+  padding: 65px 25px;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.about-content h2 {
+  color: #722f37;
+  font-size: 32px;
+  margin: 18px 0;
+}
+
+.about-content p {
+  color: #5f5150;
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.about-content strong {
+  display: block;
+  color: #722f37;
+  margin-top: 25px;
+}
