@@ -69,6 +69,69 @@ useEffect(() => {
 
   return () => unsubscribe();
 }, []);
+  
+const confirmOrder = async (order) => {
+  if (order.status !== "pending") {
+    setMessage("This order has already been processed.");
+    return;
+  }
+
+  if (!window.confirm(`Confirm order from ${order.name}? Stock will be reduced.`)) {
+    return;
+  }
+
+  try {
+    await runTransaction(db, async (transaction) => {
+      const orderRef = doc(db, "orders", order.id);
+      const orderSnapshot = await transaction.get(orderRef);
+
+      if (!orderSnapshot.exists() || orderSnapshot.data().status !== "pending") {
+        throw new Error("This order has already been processed.");
+      }
+
+      const productUpdates = [];
+
+      for (const item of order.items) {
+        const productRef = doc(db, "products", item.productId);
+        const productSnapshot = await transaction.get(productRef);
+
+        if (!productSnapshot.exists()) {
+          throw new Error(`${item.name} is not available in inventory.`);
+        }
+
+        const currentStock = Number(productSnapshot.data().stock || 0);
+        const quantity = Number(item.quantity);
+
+        if (!Number.isInteger(quantity) || quantity <= 0 || currentStock < quantity) {
+          throw new Error(`Insufficient stock for ${item.name}. Available: ${currentStock}.`);
+        }
+
+        productUpdates.push({
+          ref: productRef,
+          stock: currentStock - quantity
+        });
+      }
+
+      productUpdates.forEach((product) => {
+        transaction.update(product.ref, {
+          stock: product.stock,
+          status: product.stock > 0 ? "active" : "sold_out"
+        });
+      });
+
+      transaction.update(orderRef, {
+        status: "confirmed",
+        confirmedAt: serverTimestamp()
+      });
+    });
+
+    setMessage("Order confirmed and stock updated successfully!");
+  } catch (error) {
+    console.error(error);
+    setMessage(error.message || "Unable to confirm order.");
+  }
+};
+
 
   const addProduct = async (e) => {
     e.preventDefault();
