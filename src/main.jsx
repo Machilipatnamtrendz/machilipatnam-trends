@@ -116,13 +116,15 @@ const filtered = useMemo(() => allProducts.filter(p =>
       <a className="brand" href="#" onClick={e => {e.preventDefault(); setCategory("All"); window.scrollTo({top:0,behavior:"smooth"});}}>
         <span className="brand-mark">MT</span><span><strong>Machilipatnam</strong><small>T R E N D S</small></span>
       </a>
-      <nav className={menuOpen ? "nav nav-open" : "nav"}>
-        <a href="#shop" onClick={() => setMenuOpen(false)}>Shop all</a>
-        <a href="#shop" onClick={() => {setCategory("Jewellery");setMenuOpen(false)}}>Jewellery</a>
-        <a href="#shop" onClick={() => {setCategory("Clothing");setMenuOpen(false)}}>Clothing</a>
-        <a href="#shop" onClick={() => {setCategory("Bridal");setMenuOpen(false)}}>Bridal edit</a>
-        <a href="#wholesale" onClick={() => setMenuOpen(false)}>Wholesale</a>
-      </nav>
+      
+<nav className={menuOpen ? "nav nav-open" : "nav"}>
+  <a href="#shop" onClick={() => setMenuOpen(false)}>Shop all</a>
+  <a href="#shop" onClick={() => {setCategory("Jewellery");setMenuOpen(false)}}>Jewellery</a>
+  <a href="#shop" onClick={() => {setCategory("Bridal");setMenuOpen(false)}}>Bridal edit</a>
+  <a href="#wholesale" onClick={() => setMenuOpen(false)}>Wholesale</a>
+  <a href="#about" onClick={() => setMenuOpen(false)}>About Us</a>
+</nav>
+
       <div className="header-actions">
         <label className="search-box"><Search size={17}/><input aria-label="Search products" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search styles..."/></label>
         <button className="bag-btn" onClick={() => setCartOpen(true)} aria-label="Open shopping bag"><ShoppingBag size={19}/><span>Bag</span><b>{totalCount}</b></button>
