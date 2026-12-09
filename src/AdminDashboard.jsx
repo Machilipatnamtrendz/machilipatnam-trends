@@ -137,6 +137,37 @@ useEffect(() => {
     }}>
       <h2>Machilipatnam Trends</h2>
       <h3>Admin Product Dashboard</h3>
+      <div style={{
+  display: "grid",
+  gridTemplateColumns: "repeat(2, 1fr)",
+  gap: "10px",
+  margin: "20px 0"
+}}>
+  <div style={{ padding: "15px", background: "#f3e8eb", borderRadius: "8px" }}>
+    <h3>{products.length}</h3>
+    <p>Total Products</p>
+  </div>
+
+  <div style={{ padding: "15px", background: "#e8f5e9", borderRadius: "8px" }}>
+    <h3>{products.filter(p => p.status === "active" && p.visibility !== "hidden").length}</h3>
+    <p>Active Products</p>
+  </div>
+
+  <div style={{ padding: "15px", background: "#fff3e0", borderRadius: "8px" }}>
+    <h3>{products.filter(p => p.status === "sold_out").length}</h3>
+    <p>Sold Out</p>
+  </div>
+
+  <div style={{ padding: "15px", background: "#eeeeee", borderRadius: "8px" }}>
+    <h3>{products.filter(p => p.visibility === "hidden").length}</h3>
+    <p>Hidden Products</p>
+  </div>
+
+  <div style={{ padding: "15px", background: "#e3f2fd", borderRadius: "8px", gridColumn: "span 2" }}>
+    <h3>{products.reduce((total, p) => total + (Number(p.stock) || 0), 0)}</h3>
+    <p>Total Stock Quantity</p>
+  </div>
+</div>
 
       <button
   onClick={async () => {
