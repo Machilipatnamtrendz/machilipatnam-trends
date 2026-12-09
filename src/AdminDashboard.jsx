@@ -193,18 +193,17 @@ useEffect(() => {
 
         <p>Category</p>
         <select
-          value={category}
-          onChange={e => setCategory(e.target.value)}
-          style={{ width: "100%", padding: "10px" }}
-        >
-          <option>Jewellery</option>
-          <option>Bangles</option>
-          <option>Necklaces</option>
-          <option>Earrings</option>
-          <option>Sarees</option>
-          <option>Kurtis</option>
-          <option>Accessories</option>
-        </select>
+  value={category}
+  onChange={e => setCategory(e.target.value)}
+  style={{ width: "100%", padding: "10px" }}
+>
+  <option>Jewellery</option>
+  <option>Bangles</option>
+  <option>Necklaces</option>
+  <option>Earrings</option>
+  <option>Bridal</option>
+  <option>Accessories</option>
+</select>
 
         <p>Description</p>
         <textarea
