@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import AdminLogin from "./AdminLogin";
 import AdminDashboard from "./AdminDashboard";
-import { collection, onSnapshot, query as firestoreQuery, where } from "firebase/firestore";
+import { addDoc, collection, onSnapshot, query as firestoreQuery, serverTimestamp, where } from "firebase/firestore";
 import { db } from "./firebase";
 import { Search, ShoppingBag, Menu, Heart, ChevronDown, Sparkles, Truck, ShieldCheck, PackageCheck, X, Plus, Minus } from "lucide-react";
 import "./styles.css";
