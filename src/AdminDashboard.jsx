@@ -21,6 +21,7 @@ export default function AdminDashboard({ onLogout }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [products, setProducts] = useState([]);
+  const [orders, setOrders] = useState([]);
 
 useEffect(() => {
   const unsubscribe = onSnapshot(
