@@ -247,6 +247,68 @@ useEffect(() => {
       }}
     >
       <h4>{product.name}</h4>
+      <input
+  type="file"
+  accept="image/*"
+  onChange={async (e) => {
+    const newPhoto = e.target.files?.[0];
+    if (!newPhoto) return;
+
+    try {
+      setMessage("Uploading replacement photo...");
+
+      const idToken = await auth.currentUser.getIdToken();
+
+      const authResponse = await fetch(
+        "/.netlify/functions/imagekit-auth",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${idToken}`
+          }
+        }
+      );
+
+      if (!authResponse.ok) {
+        throw new Error("Image authorization failed.");
+      }
+
+      const credentials = await authResponse.json();
+
+      const formData = new FormData();
+      formData.append("file", newPhoto);
+      formData.append("fileName", newPhoto.name);
+      formData.append("publicKey", import.meta.env.VITE_IMAGEKIT_PUBLIC_KEY);
+      formData.append("token", credentials.token);
+      formData.append("expire", credentials.expire);
+      formData.append("signature", credentials.signature);
+
+      const imageResponse = await fetch(
+        "https://upload.imagekit.io/api/v1/files/upload",
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const imageData = await imageResponse.json();
+
+      if (!imageResponse.ok || !imageData.url) {
+        throw new Error("Image upload failed.");
+      }
+
+      await updateDoc(doc(db, "products", product.id), {
+        imageUrl: imageData.url
+      });
+
+      setMessage("Product photo replaced successfully!");
+    } catch (error) {
+      setMessage(error.message || "Unable to replace photo.");
+    } finally {
+      e.target.value = "";
+    }
+  }}
+/>
 
       <p>Category: {product.category}</p>
       <p>Price: ₹{product.price}</p>
