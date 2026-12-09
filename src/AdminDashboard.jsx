@@ -42,6 +42,33 @@ useEffect(() => {
 
   return () => unsubscribe();
 }, []);
+  
+useEffect(() => {
+  const unsubscribe = onSnapshot(
+    collection(db, "orders"),
+    (snapshot) => {
+      const orderList = snapshot.docs.map((item) => ({
+        id: item.id,
+        ...item.data()
+      }));
+
+      orderList.sort((a, b) => {
+        const dateA = a.createdAt?.toMillis?.() || 0;
+        const dateB = b.createdAt?.toMillis?.() || 0;
+        return dateB - dateA;
+      });
+
+      setOrders(orderList);
+    },
+    (error) => {
+      console.error(error);
+      setMessage("Unable to load customer orders.");
+    }
+  );
+
+  return () => unsubscribe();
+}, []);
+
   const addProduct = async (e) => {
     e.preventDefault();
     setMessage("");
