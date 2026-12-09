@@ -13,11 +13,9 @@ const products = [
   { id: 3, name: "Classic Imitation Bangles Set", category: "Bangles", price: 699, wholesale: 420, tag: "Popular", tone: "green", symbol: "◉" },
   { id: 4, name: "Bridal Jewellery Combo", category: "Bridal", price: 2499, wholesale: 1750, tag: "Festive pick", tone: "wine", symbol: "✺" },
   { id: 5, name: "Everyday Fashion Earrings", category: "Earrings", price: 299, wholesale: 160, tag: "", tone: "peach", symbol: "✿" },
-  { id: 6, name: "Designer Ethnic Kurti", category: "Clothing", price: 899, wholesale: 590, tag: "Easy style", tone: "blue", symbol: "❀" },
-  { id: 7, name: "Festive Saree Collection", category: "Sarees", price: 1899, wholesale: 1350, tag: "Festive pick", tone: "purple", symbol: "✧" },
-  { id: 8, name: "Fashion Hair Accessories Set", category: "Accessories", price: 349, wholesale: 190, tag: "", tone: "yellow", symbol: "❋" }
+  { id: 6, name: "Fashion Hair Accessories Set", category: "Accessories", price: 349, wholesale: 190, tag: "", tone: "yellow", symbol: "❋" }
 ];
-const categories = ["All", "Jewellery", "Bangles", "Earrings", "Bridal", "Sarees", "Clothing", "Accessories"];
+const categories = ["All", "Jewellery", "Bangles", "Earrings", "Bridal", "Accessories"];
 const money = n => "₹" + n.toLocaleString("en-IN");
 const whatsappNumber = "918179124648";
 const whatsappLink = (message = "Hi, I'm interested in your products. Please share the details.") =>
