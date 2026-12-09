@@ -132,18 +132,36 @@ const filtered = useMemo(() => allProducts.filter(p =>
     <main>
       <section className="hero">
         <div className="hero-copy">
-          <div className="eyebrow"><Sparkles size={15}/> ROOTED IN TRADITION</div>
-          <h1>Tradition you love.<br/><em>Style that feels like you.</em></h1>
-          <p>Discover imitation jewellery, statement accessories and Indian fashion inspired by the timeless artistry of Machilipatnam and Chilakalapudi.</p>
-          <div className="hero-actions"><a className="primary-btn" href="#shop">Explore collection <span>↗</span></a><a className="text-link" href="#wholesale">Buying for your store? →</a></div>
-          <div className="hero-note"><span className="tiny-flower">✳</span> Retail and wholesale enquiries welcome</div>
-        </div>
-        <div className="hero-art" aria-label="Decorative jewellery-inspired artwork">
-          <div className="art-circle circle-one"></div><div className="art-circle circle-two"></div>
-          <div className="hero-sun">✺</div><div className="hero-necklace">◦<br/>◦<br/>◦<br/>✧</div>
-          <div className="art-label"><span>THE FESTIVE EDIT</span><strong>Made to be<br/>remembered.</strong></div>
-          <div className="art-caption">INDIAN CRAFT · MODERN MOOD</div>
-        </div>
+  <div className="eyebrow"><Sparkles size={15}/> ROOTED IN TRADITION</div>
+
+  <h1>Tradition you love.<br/><em>Jewellery that tells your story.</em></h1>
+
+  <p>Discover beautiful imitation jewellery inspired by the timeless artistry of Machilipatnam and Chilakalapudi. Explore traditional necklaces, bangles, earrings, bridal collections and fashion accessories.</p>
+
+  <div className="hero-actions">
+    <a className="primary-btn" href="#shop">Explore jewellery <span>↗</span></a>
+    <a className="text-link" href="#wholesale">Buying for your store? →</a>
+  </div>
+  <div className="hero-note">
+  <span className="tiny-flower">✳</span> Retail and wholesale enquiries welcome
+</div>
+</div>
+
+<div className="hero-art" aria-label="Decorative jewellery-inspired artwork">
+  <div className="art-circle circle-one"></div>
+  <div className="art-circle circle-two"></div>
+  <div className="hero-sun">✺</div>
+  <div className="hero-necklace">◦<br/>◦<br/>◦<br/>✧</div>
+  <div className="art-label">
+    <span>THE JEWELLERY EDIT</span>
+    <strong>Made to be<br/>remembered.</strong>
+  </div>
+  <div className="art-caption">INDIAN CRAFT · MODERN MOOD</div>
+</div>
+</section>
+
+  <div className="hero-note"><span className="tiny-flower">✳</span> Retail and wholesale enquiries welcome</div>
+</div>
       </section>
 
       <section className="trust-row">
