@@ -163,8 +163,30 @@ useEffect(() => {
       padding: "20px",
       fontFamily: "Arial"
     }}>
-      <h2>Machilipatnam Trends</h2>
-      <h3>Admin Product Dashboard</h3>
+      
+<h2>Machilipatnam Trends</h2>
+
+<h3>Customer Orders ({orders.length})</h3>
+
+<div style={{
+  display: "grid",
+  gridTemplateColumns: "repeat(2, 1fr)",
+  gap: "10px",
+  margin: "20px 0"
+}}>
+  <div style={{ padding: "15px", background: "#fff3e0", borderRadius: "8px" }}>
+    <h3>{orders.filter(o => o.status === "pending").length}</h3>
+    <p>Pending Orders</p>
+  </div>
+
+  <div style={{ padding: "15px", background: "#e8f5e9", borderRadius: "8px" }}>
+    <h3>{orders.filter(o => o.status === "confirmed").length}</h3>
+    <p>Confirmed Orders</p>
+  </div>
+</div>
+
+<h3>Admin Product Dashboard</h3>
+
       <div style={{
   display: "grid",
   gridTemplateColumns: "repeat(2, 1fr)",
