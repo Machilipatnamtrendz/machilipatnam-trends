@@ -446,6 +446,17 @@ const rejectOrder = async (order) => {
         <p>
           <strong>Status:</strong>{" "}
           {order.status?.toUpperCase()}
+          {order.status === "pending" && (
+  <div style={{ display: "flex", gap: "10px", margin: "15px 0" }}>
+    <button onClick={() => confirmOrder(order)}>
+      Confirm Order
+    </button>
+
+    <button onClick={() => rejectOrder(order)}>
+      Reject Order
+    </button>
+  </div>
+)}
         </p>
 
         <small>
